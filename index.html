@@ -3,25 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevHub - Your Tech Portfolio</title>
+    <title>AutoDev - Your Tech Portfolio</title>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
     <header>
         <nav>
-            <div class="logo">DevHub</div>
+            <div class="logo">AutoDev</div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#products">Products</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <div class="cart-icon-container">
+                <button id="cartIcon" class="cart-icon">🛒</button>
+                <span id="cartBadge" class="cart-badge">0</span>
+            </div>
         </nav>
     </header>
 
     <main>
         <section id="home" class="hero">
             <div class="hero-content">
-                <h1>Welcome to DevHub</h1>
+                <h1>Welcome to AutoDev</h1>
                 <p>Build, Create, and Innovate</p>
                 <button id="ctaButton" class="cta-button">Get Started</button>
             </div>
@@ -48,6 +53,37 @@
             </div>
         </section>
 
+        <section id="products" class="products">
+            <h2>Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Wireless Headphones">
+                    <h3>Wireless Headphones</h3>
+                    <p>Premium sound quality with active noise cancellation</p>
+                    <p class="price">$99.99</p>
+                    <button class="add-to-cart" data-product-id="1">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" alt="Smart Watch">
+                    <h3>Smart Watch</h3>
+                    <p>Track your fitness and stay connected on the go</p>
+                    <p class="price">$299.99</p>
+                    <button class="add-to-cart" data-product-id="2">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop" alt="Portable Speaker">
+                    <h3>Portable Speaker</h3>
+                    <p>Compact and powerful audio for anywhere</p>
+                    <div class="price-section">
+                        <span class="original-price">$149.99</span>
+                        <span class="discount-price">$99.99</span>
+                        <span class="discount-badge">-33%</span>
+                    </div>
+                    <button class="add-to-cart" data-product-id="3">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
         <section id="contact" class="contact">
             <h2>Get In Touch</h2>
             <form id="contactForm">
@@ -60,8 +96,20 @@
         </section>
     </main>
 
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-drawer-header">
+            <h2>Shopping Cart</h2>
+            <button id="closeCart" class="close-btn">✕</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
     <footer>
-        <p>&copy; 2026 DevHub. All rights reserved.</p>
+        <p>&copy; 2026 AutoDev. All rights reserved.</p>
     </footer>
 
     <script src="script.js"></script>

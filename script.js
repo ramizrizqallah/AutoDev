@@ -12,6 +12,183 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
+// Cart functionality
+const cart = [];
+const cartIcon = document.getElementById('cartIcon');
+const cartMenu = document.getElementById('cartMenu');
+const cartCount = document.getElementById('cartCount');
+const cartItems = document.getElementById('cartItems');
+const cartTotal = document.getElementById('cartTotal');
+const closeCartBtn = document.querySelector('.close-cart');
+const checkoutBtn = document.querySelector('.checkout-btn');
+
+// Load cart from localStorage
+function loadCart() {
+    const saved = localStorage.getItem('cart');
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) {
+                cart.length = 0;
+                cart.push(...parsed);
+                updateCart();
+            }
+        } catch (e) {
+            console.error('Error loading cart:', e);
+        }
+    }
+}
+
+// Save cart to localStorage
+function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+// Update cart display
+function updateCart() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = count;
+    
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+        cartTotal.textContent = '0.00';
+        return;
+    }
+    
+    let html = '';
+    let total = 0;
+    
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        
+        html += `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <div class="cart-item-name">${sanitizeText(item.name)}</div>
+                    <div class="cart-item-price">$${(item.price).toFixed(2)}</div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn" data-index="${index}" data-action="decrease">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="quantity-btn" data-index="${index}" data-action="increase">+</button>
+                    </div>
+                </div>
+                <button class="remove-item" data-index="${index}">Remove</button>
+            </div>
+        `;
+    });
+    
+    cartItems.innerHTML = html;
+    cartTotal.textContent = total.toFixed(2);
+    
+    // Add event listeners to quantity and remove buttons
+    document.querySelectorAll('.quantity-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            const action = this.getAttribute('data-action');
+            
+            if (action === 'increase') {
+                cart[index].quantity++;
+            } else if (action === 'decrease') {
+                if (cart[index].quantity > 1) {
+                    cart[index].quantity--;
+                } else {
+                    cart.splice(index, 1);
+                }
+            }
+            
+            saveCart();
+            updateCart();
+        });
+    });
+    
+    document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            cart.splice(index, 1);
+            saveCart();
+            updateCart();
+        });
+    });
+}
+
+// Sanitize text to prevent XSS
+function sanitizeText(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// Add to cart button listeners
+document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const productId = this.getAttribute('data-product-id');
+        const productName = this.getAttribute('data-product-name');
+        const productPrice = parseFloat(this.getAttribute('data-product-price'));
+        
+        // Validate data
+        if (!productId || !productName || isNaN(productPrice) || productPrice < 0) {
+            console.error('Invalid product data');
+            return;
+        }
+        
+        // Check if product already in cart
+        const existingItem = cart.find(item => item.id === productId);
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({
+                id: productId,
+                name: productName,
+                price: productPrice,
+                quantity: 1
+            });
+        }
+        
+        saveCart();
+        updateCart();
+        
+        // Show visual feedback
+        this.textContent = 'Added!';
+        setTimeout(() => {
+            this.textContent = 'Add to Cart';
+        }, 1500);
+    });
+});
+
+// Cart icon click
+cartIcon.addEventListener('click', function() {
+    cartMenu.classList.toggle('open');
+});
+
+// Close cart button
+closeCartBtn.addEventListener('click', function() {
+    cartMenu.classList.remove('open');
+});
+
+// Close cart when clicking outside
+document.addEventListener('click', function(e) {
+    if (!cartMenu.contains(e.target) && !cartIcon.contains(e.target)) {
+        cartMenu.classList.remove('open');
+    }
+});
+
+// Checkout button
+checkoutBtn.addEventListener('click', function() {
+    if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+    alert('Thank you for your order! This is a demo. Total items: ' + cart.reduce((sum, item) => sum + item.quantity, 0));
+    cart.length = 0;
+    saveCart();
+    updateCart();
+    cartMenu.classList.remove('open');
+});
+
+// Load cart on page load
+loadCart();
+
 // CTA Button interaction
 const ctaButton = document.getElementById('ctaButton');
 ctaButton.addEventListener('click', function() {

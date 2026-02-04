@@ -3,25 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevHub - Your Tech Portfolio</title>
+    <title>AutoDev - Your Tech Portfolio</title>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
     <header>
         <nav>
-            <div class="logo">DevHub</div>
+            <div class="logo">AutoDev</div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#products">Products</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <div class="cart-icon" id="cartIcon">
+                <span class="cart-count" id="cartCount">0</span>
+                🛒
+            </div>
         </nav>
     </header>
 
     <main>
         <section id="home" class="hero">
             <div class="hero-content">
-                <h1>Welcome to DevHub</h1>
+                <h1>Welcome to AutoDev</h1>
                 <p>Build, Create, and Innovate</p>
                 <button id="ctaButton" class="cta-button">Get Started</button>
             </div>
@@ -48,6 +53,40 @@
             </div>
         </section>
 
+        <section id="products" class="products">
+            <h2>AutoDev Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23667eea' width='200' height='200'/%3E%3Ctext x='50%' y='50%' font-size='40' fill='white' text-anchor='middle' dy='0.3em'%3EProduct 1%3C/text%3E%3C/svg%3E" alt="AutoDev Starter">
+                    </div>
+                    <h3>AutoDev Starter</h3>
+                    <p>Essential tools for beginners to get started with automation.</p>
+                    <div class="product-price">$29.99</div>
+                    <button class="add-to-cart" data-product-id="1" data-product-name="AutoDev Starter" data-product-price="29.99">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%2364b5f6' width='200' height='200'/%3E%3Ctext x='50%' y='50%' font-size='40' fill='white' text-anchor='middle' dy='0.3em'%3EProduct 2%3C/text%3E%3C/svg%3E" alt="AutoDev Pro">
+                    </div>
+                    <h3>AutoDev Pro</h3>
+                    <p>Advanced features for professional developers and teams.</p>
+                    <div class="product-price">$79.99</div>
+                    <button class="add-to-cart" data-product-id="2" data-product-name="AutoDev Pro" data-product-price="79.99">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%2381c784' width='200' height='200'/%3E%3Ctext x='50%' y='50%' font-size='40' fill='white' text-anchor='middle' dy='0.3em'%3EProduct 3%3C/text%3E%3C/svg%3E" alt="AutoDev Enterprise">
+                    </div>
+                    <h3>AutoDev Enterprise</h3>
+                    <p>Complete solution for enterprise-scale automation needs.</p>
+                    <div class="product-price"><span class="original-price">$199.99</span> <span class="discount-price">$149.99</span></div>
+                    <div class="discount-badge">20% OFF</div>
+                    <button class="add-to-cart" data-product-id="3" data-product-name="AutoDev Enterprise" data-product-price="149.99">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
         <section id="contact" class="contact">
             <h2>Get In Touch</h2>
             <form id="contactForm">
@@ -60,8 +99,24 @@
         </section>
     </main>
 
+    <div id="cartMenu" class="cart-menu">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cartTotal">0.00</span></strong>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
     <footer>
-        <p>&copy; 2026 DevHub. All rights reserved.</p>
+        <p>&copy; 2026 AutoDev. All rights reserved.</p>
     </footer>
 
     <script src="script.js"></script>

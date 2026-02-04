@@ -3,25 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevHub - Your Tech Portfolio</title>
+    <title>AutoDev - Your Tech Portfolio</title>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
     <header>
         <nav>
-            <div class="logo">DevHub</div>
+            <div class="logo">AutoDev</div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#products">Products</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <div class="cart-icon-container">
+                <button id="cartIcon" class="cart-icon">🛒</button>
+                <span id="cartBadge" class="cart-badge">0</span>
+            </div>
         </nav>
     </header>
 
     <main>
         <section id="home" class="hero">
             <div class="hero-content">
-                <h1>Welcome to DevHub</h1>
+                <h1>Welcome to AutoDev</h1>
                 <p>Build, Create, and Innovate</p>
                 <button id="ctaButton" class="cta-button">Get Started</button>
             </div>
@@ -48,6 +53,41 @@
             </div>
         </section>
 
+        <section id="products" class="products">
+            <h2>Featured Products</h2>
+            <div class="product-grid" id="productGrid">
+                <div class="product-card" data-product-id="1">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Product 1" class="product-image">
+                    <h3>Professional Laptop Stand</h3>
+                    <p class="product-description">Ergonomic aluminum stand for better posture and workspace organization.</p>
+                    <div class="product-pricing">
+                        <span class="price">$49.99</span>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="1" data-product-name="Professional Laptop Stand" data-product-price="49.99">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product-id="2">
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop" alt="Product 2" class="product-image">
+                    <h3>Premium Wireless Headphones</h3>
+                    <p class="product-description">High-quality audio with active noise cancellation and 30-hour battery life.</p>
+                    <div class="product-pricing">
+                        <span class="price">$129.99</span>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="2" data-product-name="Premium Wireless Headphones" data-product-price="129.99">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product-id="3">
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&h=300&fit=crop" alt="Product 3" class="product-image">
+                    <h3>USB-C Docking Station</h3>
+                    <p class="product-description">All-in-one dock with multiple ports. Limited time offer!</p>
+                    <div class="product-pricing">
+                        <span class="original-price">$99.99</span>
+                        <span class="discount-price">$69.99</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="3" data-product-name="USB-C Docking Station" data-product-price="69.99">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
         <section id="contact" class="contact">
             <h2>Get In Touch</h2>
             <form id="contactForm">
@@ -60,8 +100,25 @@
         </section>
     </main>
 
+    <aside id="cartMenu" class="cart-menu">
+        <div class="cart-menu-header">
+            <h3>Your Cart</h3>
+            <button id="closeCartBtn" class="close-btn">&times;</button>
+        </div>
+        <div class="cart-items-list" id="cartItemsList">
+            <p class="empty-cart-message">Your cart is empty</p>
+        </div>
+        <div class="cart-menu-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">$0.00</span>
+            </div>
+            <button id="checkoutBtn" class="checkout-btn" disabled>Checkout</button>
+        </div>
+    </aside>
+
     <footer>
-        <p>&copy; 2026 DevHub. All rights reserved.</p>
+        <p>&copy; 2026 AutoDev. All rights reserved.</p>
     </footer>
 
     <script src="script.js"></script>

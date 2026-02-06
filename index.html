@@ -3,25 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevHub - Your Tech Portfolio</title>
+    <title>AutoDev - Your Tech Portfolio</title>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
     <header>
         <nav>
-            <div class="logo">DevHub</div>
+            <div class="logo">AutoDev</div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#products">Products</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <div class="cart-icon-wrapper">
+                <button id="cartBtn" class="cart-icon" aria-label="Shopping cart">
+                    <span class="cart-icon-symbol">🛒</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
         </nav>
     </header>
 
     <main>
         <section id="home" class="hero">
             <div class="hero-content">
-                <h1>Welcome to DevHub</h1>
+                <h1>Welcome to AutoDev</h1>
                 <p>Build, Create, and Innovate</p>
                 <button id="ctaButton" class="cta-button">Get Started</button>
             </div>
@@ -48,6 +55,41 @@
             </div>
         </section>
 
+        <section id="products" class="products">
+            <h2>Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop" alt="Developer Hub Pro" class="product-image">
+                    <h3 class="product-title">Developer Hub Pro</h3>
+                    <p class="product-description">Professional development tools suite</p>
+                    <div class="product-price">
+                        <span class="price">$49.99</span>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="1" data-product-name="Developer Hub Pro" data-product-price="49.99">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" alt="Code Editor Plus" class="product-image">
+                    <h3 class="product-title">Code Editor Plus</h3>
+                    <p class="product-description">Advanced code editing and debugging</p>
+                    <div class="product-price">
+                        <span class="price">$34.99</span>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="2" data-product-name="Code Editor Plus" data-product-price="34.99">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop" alt="DevOps Toolkit" class="product-image">
+                    <div class="discount-badge">Sale</div>
+                    <h3 class="product-title">DevOps Toolkit</h3>
+                    <p class="product-description">Complete deployment automation suite</p>
+                    <div class="product-price">
+                        <span class="original-price">$79.99</span>
+                        <span class="discounted-price">$39.99</span>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="3" data-product-name="DevOps Toolkit" data-product-price="39.99">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
         <section id="contact" class="contact">
             <h2>Get In Touch</h2>
             <form id="contactForm">
@@ -60,8 +102,27 @@
         </section>
     </main>
 
+    <div id="cartMenu" class="cart-menu">
+        <div class="cart-menu-header">
+            <h3>Shopping Cart</h3>
+            <button id="closeCartBtn" class="close-cart-btn">&times;</button>
+        </div>
+        <div class="cart-menu-content">
+            <div id="cartItems" class="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-menu-footer">
+            <div class="cart-total">
+                <strong>Total:</strong>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
     <footer>
-        <p>&copy; 2026 DevHub. All rights reserved.</p>
+        <p>&copy; 2026 AutoDev. All rights reserved.</p>
     </footer>
 
     <script src="script.js"></script>
